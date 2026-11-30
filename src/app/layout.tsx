@@ -14,6 +14,9 @@ const fraunces = Fraunces({
   variable: '--font-fraunces',
   style: ['normal', 'italic'],
   display: 'swap',
+  // Solo se usa en detalles de la página principal: sin precarga para no
+  // competir con las fuentes críticas del primer renderizado.
+  preload: false,
 });
 
 export const metadata: Metadata = {

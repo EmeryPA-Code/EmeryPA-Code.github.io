@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk } from 'next/font/google';
 import { shopify } from '@/content/shopify';
+import { config } from '@/content/shopify-config';
 import Providers from '@/components/shopify/Providers';
 import './shopify.css';
 
@@ -16,6 +17,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: shopify.meta.url,
   },
+  keywords: [
+    'experto Shopify España',
+    'especialista Shopify',
+    'diseño de tiendas Shopify',
+    'creación de tiendas Shopify',
+    'optimización Shopify',
+    'CRO Shopify',
+    'desarrollador Shopify',
+    'rediseño tienda Shopify',
+    'auditoría Shopify',
+    'mejorar conversión Shopify',
+  ],
+  ...(config.analytics.searchConsoleVerification
+    ? { verification: { google: config.analytics.searchConsoleVerification } }
+    : {}),
   openGraph: {
     title: shopify.meta.title,
     description: shopify.meta.description,

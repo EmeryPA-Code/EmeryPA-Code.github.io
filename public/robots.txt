@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://emerypa-code.github.io/sitemap.xml

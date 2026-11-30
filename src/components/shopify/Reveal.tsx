@@ -1,12 +1,10 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { motion, useAnimation } from 'motion/react';
 
-// El contenido es visible por defecto (el HTML inicial nunca lo oculta).
-// Solo si JS confirma que el bloque está fuera de pantalla lo oculta
-// para animarlo al entrar en viewport, con un timeout de seguridad
-// que lo muestra igualmente si el observer nunca dispara.
+// Aparición suave sin librerías. El contenido es visible por defecto:
+// solo se oculta si JS confirma que está fuera de pantalla, y se muestra
+// igualmente pasado un tiempo de seguridad. Respeta «reducir movimiento».
 export default function Reveal({
   children,
   delay = 0,
@@ -17,55 +15,42 @@ export default function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const controls = useAnimation();
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (node.getBoundingClientRect().top < window.innerHeight * 0.92) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
+    node.classList.add('reveal-pending');
+    node.style.transitionDelay = `${delay}ms`;
 
-    const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      return;
-    }
-
-    controls.set({ opacity: 0, y: 28 });
-
-    const reveal = () => {
-      controls.start({
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.7, delay: delay / 1000, ease: [0.16, 1, 0.3, 1] },
-      });
+    const show = () => {
+      node.classList.add('reveal-in');
+      node.classList.remove('reveal-pending');
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            reveal();
-            observer.unobserve(entry.target);
-          }
-        });
+        if (entries.some((e) => e.isIntersecting)) {
+          show();
+          observer.disconnect();
+        }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
     observer.observe(node);
-
-    const fallback = setTimeout(reveal, 2500);
+    const fallback = window.setTimeout(show, 2500);
 
     return () => {
       observer.disconnect();
-      clearTimeout(fallback);
+      window.clearTimeout(fallback);
     };
-  }, [controls, delay]);
+  }, [delay]);
 
   return (
-    <motion.div ref={ref} initial={{ opacity: 1, y: 0 }} animate={controls} className={className}>
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

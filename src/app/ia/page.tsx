@@ -7,7 +7,7 @@ export default function IaPage() {
   return (
     <div className="font-sans text-[#F5F5F3]">
       <IaHeader />
-      <main>
+      <main id="contenido">
         <IaHero />
         <IaServices />
         <IaProjects />

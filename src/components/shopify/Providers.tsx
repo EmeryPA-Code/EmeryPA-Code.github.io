@@ -1,30 +1,13 @@
-'use client';
+import type { ReactNode } from 'react';
+import AnalyticsProvider from './AnalyticsProvider';
 
-import { useEffect, type ReactNode } from 'react';
-import Lenis from 'lenis';
-
+// Antes cargaba un scroll suave con JavaScript (Lenis). Se elimina:
+// el scroll nativo es más rápido, más accesible y no penaliza la interacción.
 export default function Providers({ children }: { children: ReactNode }) {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      smoothWheel: true,
-    });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    }
-    let frame = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-    };
-  }, []);
-
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <AnalyticsProvider />
+    </>
+  );
 }

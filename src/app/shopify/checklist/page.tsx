@@ -38,7 +38,7 @@ export default function ChecklistPage() {
   return (
     <div className="font-sans text-[#F5F5F3]">
       <Header />
-      <main>
+      <main id="contenido">
         <ChecklistGatekeeper />
       </main>
       <Footer />

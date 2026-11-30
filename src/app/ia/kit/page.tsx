@@ -23,7 +23,7 @@ export default function IaKitRoute() {
   return (
     <div className="font-sans text-[#F5F5F3]">
       <IaHeader />
-      <main>
+      <main id="contenido">
         <KitPage />
       </main>
       <IaFooter />
