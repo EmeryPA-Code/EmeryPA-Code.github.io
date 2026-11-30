@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { shopify } from '@/content/shopify';
 import { config, formatPrice } from '@/content/shopify-config';
+
 import Reveal from './Reveal';
 import LeadForm from './LeadForm';
 
@@ -182,6 +183,7 @@ export function Problems() {
 
 export function Services() {
   const { services } = shopify;
+  const L = services.labels;
   return (
     <section id="servicios" className="py-20 md:py-32 bg-[#111113] scroll-mt-20">
       <div className={wrap}>
@@ -192,51 +194,69 @@ export function Services() {
           </h2>
         </Reveal>
 
-        <div className="divide-y divide-[#2A2A2E] border-y border-[#2A2A2E]">
+        <div className="space-y-6">
           {services.items.map((s) => (
             <Reveal key={s.id}>
-              <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-10 md:py-14">
-                <div className="lg:col-span-5">
-                  <span className="font-display text-sm text-[#A6FF4D] tabular-nums">{s.number}</span>
-                  <h3 className="font-display font-bold text-2xl md:text-[32px] leading-tight text-[#F5F5F3] mt-3 mb-3">
-                    <a href={s.page} className="hover:text-[#A6FF4D] transition-colors">
-                      {s.title}
-                    </a>
-                  </h3>
-                  <p className="text-[#9A9A9E]">{s.forWho}</p>
-                </div>
-                <div className="lg:col-span-4">
-                  <p className="text-[#F5F5F3] leading-relaxed mb-5">{s.benefit}</p>
-                  <ul className="space-y-2">
-                    {s.includes.map((inc) => (
-                      <li key={inc} className="flex items-start gap-2.5 text-[15px] text-[#A1A1A6]">
-                        <Check />
-                        {inc}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="lg:col-span-3 flex flex-col lg:items-end justify-between gap-6">
-                  <p className="text-sm text-[#9A9A9E] lg:text-right">
-                    Desde <span className="block font-display text-2xl text-[#F5F5F3]">{formatPrice(s.priceKey)}</span>
-                    <span className="text-xs">+ IVA</span>
-                  </p>
-                  <div className="flex flex-col gap-3 lg:items-end">
-                    <a
-                      href="#contacto"
-                      data-service={s.id}
-                      data-track="service_cta_click"
-                      data-track-label={s.id}
-                      data-track-location="servicios"
-                      className="group inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#F5F5F3] text-[#0B0B0C] font-medium px-6 py-3.5 rounded-full hover:bg-[#A6FF4D] transition-colors"
-                    >
-                      {s.cta} <Arrow />
-                    </a>
-                    <a href={s.page} className="text-sm text-[#9A9A9E] underline underline-offset-4 hover:text-[#F5F5F3]">
-                      Más sobre este servicio
-                    </a>
+              <article className="rounded-3xl border border-[#2A2A2E] bg-[#0B0B0C] overflow-hidden">
+                <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 px-6 md:px-10 pt-8 md:pt-10 pb-6 md:pb-8 border-b border-[#1F1F22]">
+                  <div>
+                    <span className="font-display text-sm text-[#A6FF4D] tabular-nums">{s.number}</span>
+                    <h3 className="font-display font-bold text-2xl md:text-[34px] leading-tight text-[#F5F5F3] mt-2">
+                      <a href={s.page} className="hover:text-[#A6FF4D] transition-colors">
+                        {s.title}
+                      </a>
+                    </h3>
+                  </div>
+                  <span className="self-start md:self-auto inline-flex items-center rounded-full border border-[#2A2A2E] px-4 py-1.5 text-xs tracking-[0.08em] uppercase text-[#D6D6D3]">
+                    {s.model}
+                  </span>
+                </header>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  <div className="lg:col-span-4 px-6 md:px-10 py-7 md:py-9 border-b lg:border-b-0 lg:border-r border-[#1F1F22]">
+                    <p className="text-xs uppercase tracking-[0.14em] text-[#8E8E93] mb-3">{L.forWho}</p>
+                    <p className="text-[#F5F5F3] leading-relaxed">{s.forWho}</p>
+                  </div>
+                  <div className="lg:col-span-4 px-6 md:px-10 py-7 md:py-9 border-b lg:border-b-0 lg:border-r border-[#1F1F22]">
+                    <p className="text-xs uppercase tracking-[0.14em] text-[#8E8E93] mb-3">{L.problems}</p>
+                    <ul className="space-y-3">
+                      {s.problems.map((pr) => (
+                        <li key={pr} className="flex items-start gap-3 text-[15px] text-[#A1A1A6] leading-relaxed">
+                          <span aria-hidden="true" className="mt-[9px] w-1.5 h-1.5 shrink-0 rounded-full bg-[#FF8A80]" />
+                          {pr}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="lg:col-span-4 px-6 md:px-10 py-7 md:py-9 bg-[#A6FF4D]/[0.03]">
+                    <p className="text-xs uppercase tracking-[0.14em] text-[#A6FF4D] mb-3">{L.value}</p>
+                    <p className="text-[#F5F5F3] leading-relaxed mb-4">{s.value}</p>
+                    <ul className="space-y-2">
+                      {s.benefits.map((b) => (
+                        <li key={b} className="flex items-start gap-2.5 text-[15px] text-[#A1A1A6]">
+                          <Check />
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
+
+                <footer className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 md:px-10 py-6 border-t border-[#1F1F22]">
+                  <a href={s.page} className="text-sm text-[#9A9A9E] underline underline-offset-4 hover:text-[#F5F5F3]">
+                    Ver el servicio en detalle
+                  </a>
+                  <a
+                    href="#contacto"
+                    data-service={s.id}
+                    data-track="service_cta_click"
+                    data-track-label={s.id}
+                    data-track-location="servicios"
+                    className="group inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#F5F5F3] text-[#0B0B0C] font-medium px-7 py-3.5 rounded-full hover:bg-[#A6FF4D] transition-colors"
+                  >
+                    {s.cta} <Arrow />
+                  </a>
+                </footer>
               </article>
             </Reveal>
           ))}
@@ -507,83 +527,105 @@ export function Process() {
   );
 }
 
-/* ─────────────── Precios (sección clara) ─────────────── */
+/* ─────────────── Cómo empezar: auditoría de entrada o propuesta a medida ─────────────── */
 
-export function Pricing() {
-  const { pricing: p } = shopify;
+export function Engagement() {
+  const { engagement: e } = shopify;
   return (
-    <section id="precios" className="paper bg-[#F2F0EA] text-[#111111] py-20 md:py-32 scroll-mt-20">
+    <section id="empezar" className="paper bg-[#F2F0EA] text-[#111111] py-20 md:py-32 scroll-mt-20">
       <div className={wrap}>
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
           <div className="lg:col-span-6">
-            <Eyebrow dark>{p.tag}</Eyebrow>
-            <h2 className="font-display font-bold tracking-tight leading-[1.08] text-3xl md:text-[44px]">{p.headline}</h2>
+            <Eyebrow dark>{e.tag}</Eyebrow>
+            <h2 className="font-display font-bold tracking-tight leading-[1.08] text-3xl md:text-[44px]">{e.headline}</h2>
           </div>
-          <p className="lg:col-span-6 lg:pt-10 text-[#55534D] leading-relaxed">{p.intro}</p>
+          <p className="lg:col-span-6 lg:pt-10 text-[#55534D] leading-relaxed">{e.intro}</p>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-          {p.main.map((plan) => (
-            <Reveal key={plan.id}>
-              <article
-                className={`h-full rounded-2xl p-7 md:p-8 flex flex-col ${
-                  plan.featured ? 'bg-[#111111] text-[#F5F5F3] shadow-2xl shadow-black/25' : 'bg-white border border-[#DAD6CC]'
-                }`}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <Reveal className="lg:col-span-7">
+            <article className="h-full rounded-3xl bg-[#111111] text-[#F5F5F3] p-7 md:p-10 flex flex-col shadow-2xl shadow-black/25">
+              <p className="text-xs tracking-[0.14em] uppercase text-[#A6FF4D] mb-4">{e.audit.label}</p>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
+                <h3 className="font-display text-2xl md:text-3xl font-bold">{e.audit.name}</h3>
+                <p className="shrink-0">
+                  <span className="text-sm text-[#A1A1A6]">{e.audit.fromLabel} </span>
+                  <span className="font-display text-4xl font-bold">{formatPrice('auditoria')}</span>
+                  <span className="text-sm text-[#A1A1A6] ml-1">{e.audit.vatLabel}</span>
+                </p>
+              </div>
+              <p className="text-[#A1A1A6] leading-relaxed mb-8 max-w-xl">{e.audit.desc}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
+                {e.audit.scope.map((block, i) => (
+                  <div key={block.label}>
+                    <p className="text-xs uppercase tracking-[0.14em] text-[#8E8E93] mb-3">{block.label}</p>
+                    <ul className="space-y-2.5">
+                      {block.items.map((it) => (
+                        <li key={it} className="flex items-start gap-2.5 text-[15px] text-[#D6D6D3]">
+                          {i === 0 ? <Check /> : <span aria-hidden="true" className="w-4 shrink-0 text-center text-[#8E8E93]">—</span>}
+                          {it}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <p className="rounded-2xl border border-[#A6FF4D]/25 bg-[#A6FF4D]/[0.06] px-5 py-4 text-[15px] text-[#D6D6D3] leading-relaxed mb-8">{e.audit.idealFor}</p>
+              <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-[#2A2A2E] pt-6 mb-8">
+                {e.audit.facts.map((f) => (
+                  <div key={f.label}>
+                    <dt className="text-xs uppercase tracking-[0.14em] text-[#8E8E93] mb-1">{f.label}</dt>
+                    <dd className="font-display text-lg">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a
+                href="#contacto"
+                data-service="auditoria"
+                data-track="service_cta_click"
+                data-track-label="auditoria"
+                data-track-location="como_empezar"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#A6FF4D] text-[#0B0B0C] px-7 py-4 font-medium hover:bg-[#b8ff70] transition-colors"
               >
-                {plan.featured ? <p className="text-xs tracking-[0.14em] uppercase text-[#A6FF4D] mb-4">{p.featuredLabel}</p> : null}
-                <h3 className="font-display text-xl font-bold mb-2">{plan.name}</h3>
-                <p className={`text-[15px] mb-6 ${plan.featured ? 'text-[#A1A1A6]' : 'text-[#55534D]'}`}>{plan.desc}</p>
-                <p className="mb-6">
-                  <span className={`text-sm ${plan.featured ? 'text-[#A1A1A6]' : 'text-[#55534D]'}`}>{p.fromLabel} </span>
-                  <span className="font-display text-4xl font-bold">{formatPrice(plan.priceKey)}</span>
-                  <span className={`text-sm ml-1 ${plan.featured ? 'text-[#A1A1A6]' : 'text-[#55534D]'}`}>{p.vatLabel}</span>
-                </p>
-                <ul className="space-y-2.5 mb-8">
-                  {plan.includes.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2.5 text-[15px]">
-                      <Check className={plan.featured ? 'text-[#A6FF4D]' : 'text-[#4B6B1F]'} />
-                      {inc}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#contacto"
-                  data-service={plan.id}
-                  data-track="pricing_cta_click"
-                  data-track-label={plan.id}
-                  className={`mt-auto inline-flex items-center justify-center rounded-full px-6 py-3.5 font-medium transition-colors ${
-                    plan.featured ? 'bg-[#A6FF4D] text-[#0B0B0C] hover:bg-[#b8ff70]' : 'bg-[#111111] text-[#F5F5F3] hover:bg-[#2A2A2E]'
-                  }`}
-                >
-                  {p.cta}
-                </a>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+                {e.audit.cta} <Arrow />
+              </a>
+            </article>
+          </Reveal>
 
-        <Reveal className="mt-5">
-          <ul className="rounded-2xl border border-[#DAD6CC] bg-white divide-y divide-[#DAD6CC]">
-            {p.secondary.map((s) => (
-              <li key={s.id} className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 px-6 md:px-8 py-5 md:items-center">
-                <p className="md:col-span-4 font-display text-lg font-bold">{s.name}</p>
-                <p className="md:col-span-5 text-[15px] text-[#55534D]">{s.desc}</p>
-                <p className="md:col-span-3 md:text-right">
-                  {config.prices[s.priceKey].from === null ? (
-                    <span className="font-display text-xl font-bold">Presupuesto a medida</span>
-                  ) : (
-                    <>
-                      <span className="text-sm text-[#55534D]">{p.fromLabel} </span>
-                      <span className="font-display text-xl font-bold">{formatPrice(s.priceKey)}</span>
-                      <span className="text-sm text-[#55534D] ml-1">{p.vatLabel}</span>
-                    </>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm text-[#55534D] max-w-3xl">{p.note}</p>
-        </Reveal>
+          <Reveal className="lg:col-span-5" delay={80}>
+            <article className="h-full rounded-3xl bg-white border border-[#DAD6CC] p-7 md:p-10 flex flex-col">
+              <p className="text-xs tracking-[0.14em] uppercase text-[#4B6B1F] mb-4">{e.custom.label}</p>
+              <h3 className="font-display text-2xl md:text-3xl font-bold mb-4">{e.custom.name}</h3>
+              <p className="text-[#55534D] leading-relaxed mb-7">{e.custom.desc}</p>
+              <ul className="divide-y divide-[#E4E0D6] border-y border-[#E4E0D6] mb-7">
+                {e.custom.types.map((t) => (
+                  <li key={t.name} className="flex items-center justify-between gap-4 py-3.5">
+                    <span className="font-medium">{t.name}</span>
+                    <span className="text-sm text-[#55534D] text-right">{t.model}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs uppercase tracking-[0.14em] text-[#55534D] mb-3">{e.custom.factorsTitle}</p>
+              <ul className="flex flex-wrap gap-2 mb-7">
+                {e.custom.factors.map((f) => (
+                  <li key={f} className="text-sm rounded-full border border-[#CFCABE] px-3 py-1 text-[#3A3833]">
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-[#55534D] mb-8">{e.custom.note}</p>
+              <a
+                href="#contacto"
+                data-service="asesoramiento"
+                data-track="cta_click"
+                data-track-location="propuesta_personalizada"
+                className="group mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] text-[#F5F5F3] px-7 py-4 font-medium hover:bg-[#2A2A2E] transition-colors"
+              >
+                {e.custom.cta} <Arrow />
+              </a>
+            </article>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

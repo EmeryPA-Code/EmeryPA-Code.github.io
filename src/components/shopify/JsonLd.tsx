@@ -9,19 +9,17 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 const providerId = absoluteUrl('/shopify/#negocio');
 
 export function landingSchema() {
+  const audit = config.prices.auditoria.from;
   const offers = [
-    ...shopify.pricing.main.map((m) => ({ name: m.name, key: m.priceKey })),
-    ...shopify.pricing.secondary.map((s) => ({ name: s.name, key: s.priceKey })),
-  ].map(({ name, key }) => {
-    const price = config.prices[key].from;
-    return {
+    ...shopify.services.items.map((sv) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: sv.title, url: absoluteUrl(sv.page) } })),
+    {
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name },
-      ...(price !== null
-        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'EUR', valueAddedTaxIncluded: false } }
+      itemOffered: { '@type': 'Service', name: shopify.engagement.audit.name },
+      ...(audit !== null
+        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: audit, priceCurrency: 'EUR', valueAddedTaxIncluded: false } }
         : {}),
-    };
-  });
+    },
+  ];
 
   return {
     '@context': 'https://schema.org',

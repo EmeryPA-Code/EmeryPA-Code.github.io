@@ -1,14 +1,14 @@
 // Páginas de servicio independientes (/shopify/<slug>/), una por intención de búsqueda.
 // Textos propios en cada una para no duplicar contenido con la landing.
 
-import { formatPrice, type PriceKey } from './shopify-config';
+import { formatPrice } from './shopify-config';
 import type { ServiceId } from './shopify';
 
 export type ServicePage = {
   slug: string;
   label: string;
   serviceId: ServiceId;
-  priceKey: PriceKey;
+  model: string;
   metaTitle: string;
   metaDescription: string;
   eyebrow: string;
@@ -31,12 +31,10 @@ export const servicePages: ServicePage[] = [
     slug: 'crear-tienda-shopify',
     label: 'Creación de tiendas Shopify',
     serviceId: 'creacion',
-    priceKey: 'creacion',
+    model: 'Proyecto a medida',
     metaTitle: 'Creación de tiendas Shopify a medida | Emery Piqueras',
     metaDescription:
-      'Diseño y creación de tiendas Shopify profesionales desde cero: diseño a medida, configuración, catálogo y experiencia móvil. Precio desde ' +
-      formatPrice('creacion') +
-      ' + IVA.',
+      'Diseño y creación de tiendas Shopify profesionales desde cero: diseño a medida, configuración, catálogo y experiencia móvil. Presupuesto personalizado.',
     eyebrow: 'CREACIÓN DE TIENDAS SHOPIFY',
     h1: 'Creación de tiendas Shopify pensadas para vender desde el primer día.',
     intro:
@@ -80,12 +78,10 @@ export const servicePages: ServicePage[] = [
     slug: 'optimizacion-cro-shopify',
     label: 'Optimización CRO',
     serviceId: 'optimizacion',
-    priceKey: 'optimizacion',
+    model: 'Plan de optimización personalizado',
     metaTitle: 'Optimización CRO para Shopify: mejora la conversión | Emery Piqueras',
     metaDescription:
-      'Auditoría y optimización CRO de tiendas Shopify: fichas de producto, móvil, carrito y confianza. Detecto las fricciones que frenan la compra y las corrijo. Desde ' +
-      formatPrice('optimizacion') +
-      ' + IVA.',
+      'Auditoría y optimización CRO de tiendas Shopify: fichas de producto, móvil, carrito y confianza. Detecto las fricciones que frenan la compra y las corrijo. Plan de optimización personalizado.',
     eyebrow: 'OPTIMIZACIÓN CRO PARA SHOPIFY',
     h1: 'Optimización CRO en Shopify: saca más partido del tráfico que ya tienes.',
     intro:
@@ -129,12 +125,10 @@ export const servicePages: ServicePage[] = [
     slug: 'rediseno-tienda-shopify',
     label: 'Rediseño y desarrollo',
     serviceId: 'rediseno',
-    priceKey: 'rediseno',
+    model: 'Soluciones adaptadas a tu ecommerce',
     metaTitle: 'Rediseño de tiendas Shopify y desarrollo a medida | Emery Piqueras',
     metaDescription:
-      'Rediseño de tiendas Shopify y desarrollo de secciones y funcionalidades a medida. Mejor diseño, más rendimiento y menos apps. Desde ' +
-      formatPrice('rediseno') +
-      ' + IVA.',
+      'Rediseño de tiendas Shopify y desarrollo de secciones y funcionalidades a medida. Mejor diseño, más rendimiento y menos apps. Proyecto a medida.',
     eyebrow: 'REDISEÑO Y DESARROLLO SHOPIFY',
     h1: 'Rediseño de tiendas Shopify sin empezar de cero.',
     intro:

@@ -104,7 +104,7 @@ export default function LeadForm() {
     const data = new FormData();
     data.set('origen', f.origin);
     data.set('servicio', serviceLabel);
-    data.set('presupuesto', budget);
+    data.set('inversion_prevista', budget);
     data.set('tienda', storeUrl.trim());
     data.set('name', name.trim());
     data.set('email', email.trim());
@@ -197,7 +197,8 @@ export default function LeadForm() {
           </div>
 
           <fieldset aria-describedby={errors.budget ? 'err-budget' : undefined}>
-            <legend className="text-sm font-medium text-[#F5F5F3] mb-3">{f.labels.budget}</legend>
+            <legend className="text-sm font-medium text-[#F5F5F3] mb-1">{f.labels.budget}</legend>
+            <p className="text-sm text-[#8E8E93] mb-3">{f.labels.budgetHint}</p>
             <div className="flex flex-wrap gap-2">
               {f.budgets.map((b) => (
                 <Chip key={b} name="presupuesto" value={b} checked={budget === b} onChange={() => setBudget(b)}>

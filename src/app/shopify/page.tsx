@@ -10,7 +10,7 @@ import {
   Portfolio,
   Difference,
   Process,
-  Pricing,
+  Engagement,
   LeadSection,
   Faq,
   Resources,
@@ -30,7 +30,7 @@ export default function ShopifyPage() {
         <Portfolio />
         <Difference />
         <Process />
-        <Pricing />
+        <Engagement />
         <LeadSection />
         <Faq />
         <Resources />

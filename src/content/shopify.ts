@@ -18,27 +18,27 @@ export const shopify = {
     { label: 'Servicios', href: '#servicios' },
     { label: 'Proyectos', href: '#proyectos' },
     { label: 'Metodología', href: '#metodologia' },
-    { label: 'Precios', href: '#precios' },
+    { label: 'Auditoría', href: '#empezar' },
     { label: 'FAQ', href: '#faq' },
   ],
-  ctaLabel: 'Solicitar análisis',
+  ctaLabel: 'Solicitar valoración inicial',
   ctaHref: '#contacto',
 
   floatingNav: [
     { key: 'servicios', label: 'Servicios', href: '#servicios' },
     { key: 'proyectos', label: 'Proyectos', href: '#proyectos' },
     { key: 'metodologia', label: 'Método', href: '#metodologia' },
-    { key: 'precios', label: 'Precios', href: '#precios' },
+    { key: 'empezar', label: 'Auditoría', href: '#empezar' },
     { key: 'faq', label: 'FAQ', href: '#faq' },
   ],
-  mobileCta: 'Solicitar análisis gratuito',
+  mobileCta: 'Solicitar valoración inicial',
 
   hero: {
     eyebrow: 'ESPECIALISTA EN SHOPIFY & CRO',
     headline: ['Tu tienda Shopify no necesita solo verse bien.', 'Necesita vender mejor.'],
     subtitle:
       'Diseño, desarrollo y optimizo tiendas Shopify para marcas que quieren ofrecer una mejor experiencia de compra, eliminar fricciones y convertir más visitantes en clientes.',
-    ctaPrimary: 'Solicitar análisis de mi tienda',
+    ctaPrimary: 'Solicitar valoración inicial',
     ctaSecondary: 'Ver proyectos',
     reassurance: [`Respuesta en ${config.contact.responseTime}`, 'Sin compromiso', 'Trato directo conmigo'],
     shots: [
@@ -90,34 +90,43 @@ export const shopify = {
       { problem: 'Tu diseño no refleja la calidad de tu marca.', fix: 'Secciones a medida que cuentan tu marca, no la plantilla de otros.' },
       { problem: 'Inviertes en tráfico y no le sacas todo el partido.', fix: 'Antes de pagar más por visitas, haz que las que ya tienes compren mejor.' },
     ],
-    cta: 'Quiero saber qué frena mi tienda',
+    cta: 'Solicitar valoración inicial',
   },
 
   services: {
     tag: 'SERVICIOS',
-    headline: ['Tres formas de trabajar juntos.', 'Un mismo objetivo: que compren más fácil.'],
+    headline: ['Soluciones profesionales para tu ecommerce.', 'Cada una pensada para un momento distinto de tu tienda.'],
+    labels: { forWho: 'Para quién es', problems: 'Qué resuelve', value: 'Lo que ganas' },
     items: [
       {
         id: 'creacion' as ServiceId,
         number: '01',
         title: 'Creación de tiendas Shopify',
-        forWho: 'Para marcas que quieren lanzar una tienda profesional desde cero.',
-        benefit:
-          'Sales al mercado con una tienda que inspira confianza desde el primer pedido y preparada para crecer, sin rehacerla en seis meses.',
-        includes: ['Diseño a medida de tu marca', 'Configuración de Shopify, pagos y envíos', 'Estructura de catálogo y navegación', 'Experiencia móvil cuidada', 'Puesta a punto para el lanzamiento'],
-        priceKey: 'creacion' as const,
-        cta: 'Quiero crear mi tienda',
+        forWho: 'Marcas que van a lanzar su tienda o migran a Shopify y quieren hacerlo bien a la primera.',
+        problems: [
+          'Una plantilla tal cual no transmite el nivel de tu marca.',
+          'Rehacer la tienda a los pocos meses cuesta tiempo y ventas.',
+          'Lanzar sin una estructura clara complica crecer después.',
+        ],
+        value: 'Una tienda que inspira confianza desde el primer pedido, con una base técnica y comercial preparada para crecer.',
+        benefits: ['Imagen profesional desde el lanzamiento', 'Experiencia de compra pensada para móvil', 'Autonomía para gestionar campañas y contenido'],
+        model: 'Proyecto a medida',
+        cta: 'Hablemos de tu proyecto',
         page: '/shopify/crear-tienda-shopify/',
       },
       {
         id: 'optimizacion' as ServiceId,
         number: '02',
         title: 'Optimización CRO',
-        forWho: 'Para tiendas que ya venden y quieren aprovechar mejor el tráfico que reciben.',
-        benefit:
-          'Detectas dónde se pierde la gente y corriges primero lo que más pesa, sin rehacer la tienda entera.',
-        includes: ['Auditoría y detección de fricciones', 'Fichas de producto', 'Navegación, búsqueda y filtros', 'Carrito y paso al pago', 'Experiencia móvil y elementos de confianza'],
-        priceKey: 'optimizacion' as const,
+        forWho: 'Tiendas con tráfico y ventas que sienten que convierten menos de lo que deberían.',
+        problems: [
+          'Muchas visitas y pocas compras.',
+          'Abandonos en la ficha de producto o en el carrito.',
+          'Inversión en tráfico que no rinde lo esperado.',
+        ],
+        value: 'Sacas más partido al tráfico que ya pagas, con prioridades claras basadas en tus datos y mejoras implementadas, no solo un informe.',
+        benefits: ['Fricciones detectadas y ordenadas por impacto', 'Fichas, móvil, carrito y confianza optimizados', 'Mejora continua con un criterio claro'],
+        model: 'Plan de optimización personalizado',
         cta: 'Quiero optimizar mi tienda',
         page: '/shopify/optimizacion-cro-shopify/',
       },
@@ -125,12 +134,16 @@ export const shopify = {
         id: 'rediseno' as ServiceId,
         number: '03',
         title: 'Rediseño y desarrollo Shopify',
-        forWho: 'Para marcas que necesitan mejorar su tienda sin empezar necesariamente de cero.',
-        benefit:
-          'Tu tienda pasa a estar a la altura de tu marca, más rápida y con las funciones que necesitas, sin depender de diez apps.',
-        includes: ['Rediseño de páginas clave', 'Secciones y funcionalidades a medida', 'Mejoras técnicas y de rendimiento', 'Menos dependencia de apps', 'Secciones editables desde Shopify'],
-        priceKey: 'rediseno' as const,
-        cta: 'Quiero mejorar mi tienda',
+        forWho: 'Marcas consolidadas cuya tienda se ha quedado por debajo de su producto o depende de demasiadas apps.',
+        problems: [
+          'El diseño no refleja la calidad de tu marca.',
+          'La tienda va lenta por apps y scripts acumulados.',
+          'Necesitas funcionalidades que tu tema no ofrece.',
+        ],
+        value: 'Una tienda a la altura de tu marca, más rápida y con las funcionalidades que tu negocio necesita, sin empezar de cero.',
+        benefits: ['Diseño coherente con tu posicionamiento', 'Menos dependencia de apps de pago', 'Secciones a medida que tu equipo puede editar'],
+        model: 'Soluciones adaptadas a tu ecommerce',
+        cta: 'Solicitar propuesta personalizada',
         page: '/shopify/rediseno-tienda-shopify/',
       },
     ],
@@ -199,7 +212,7 @@ export const shopify = {
         after: null as { src: string; alt: string } | null,
       },
     ],
-    cta: 'Quiero un proyecto así',
+    cta: 'Hablemos de tu proyecto',
   },
 
   difference: {
@@ -210,6 +223,7 @@ export const shopify = {
       { topic: 'Diseño', generic: 'Que quede bonito.', me: 'Que cada pantalla ayude a decidir y a comprar.' },
       { topic: 'Móvil', generic: 'Se adapta al final.', me: 'Se diseña primero, porque es donde compra la mayoría.' },
       { topic: 'Funcionalidades', generic: 'Una app más por cada necesidad.', me: 'Código a medida cuando aporta y menos peso en la tienda.' },
+      { topic: 'Modelo de trabajo', generic: 'Horas sueltas y presupuesto por tarea.', me: 'Proyectos con objetivos, alcance y entregables definidos.' },
       { topic: 'Comunicación', generic: 'Intermediarios y tickets.', me: 'Hablas directamente conmigo, de principio a fin.' },
       { topic: 'Entrega', generic: 'Se sube y se cierra.', me: 'Reviso móvil, velocidad y funcionamiento antes de entregar.' },
     ],
@@ -242,46 +256,44 @@ export const shopify = {
     ],
   },
 
-  pricing: {
-    tag: 'PRECIOS',
-    headline: 'Precios claros desde el principio.',
-    intro: 'Sabes desde cuánto parte cada servicio antes de hablar conmigo. Sin sorpresas y sin cambios ilimitados: el alcance y las rondas de revisión van por escrito en la propuesta.',
-    main: [
-      {
-        id: 'creacion' as ServiceId,
-        name: 'Creación de tienda Shopify',
-        priceKey: 'creacion' as const,
-        desc: 'Tu tienda profesional, lista para vender.',
-        includes: ['Diseño a medida de las páginas clave', 'Configuración de pagos, envíos e impuestos', 'Catálogo y navegación', 'Versión móvil revisada', '2 rondas de revisión del diseño'],
-        featured: false,
-      },
-      {
-        id: 'optimizacion' as ServiceId,
-        name: 'Optimización Shopify (CRO)',
-        priceKey: 'optimizacion' as const,
-        desc: 'Mejoras priorizadas sobre tu tienda actual.',
-        includes: ['Auditoría de conversión incluida', 'Implementación de las mejoras prioritarias', 'Fichas de producto, carrito y móvil', 'Elementos de confianza', 'Revisión final de cada cambio'],
-        featured: true,
-      },
-      {
-        id: 'rediseno' as ServiceId,
-        name: 'Rediseño Shopify',
-        priceKey: 'rediseno' as const,
-        desc: 'Tu tienda, a la altura de tu marca.',
-        includes: ['Rediseño de home, colección y ficha', 'Secciones editables a medida', 'Mejoras de rendimiento', 'Revisión de apps instaladas', '2 rondas de revisión del diseño'],
-        featured: false,
-      },
-    ],
-    secondary: [
-      { id: 'auditoria' as ServiceId, name: 'Auditoría CRO profesional', priceKey: 'auditoria' as const, desc: 'Informe priorizado de qué cambiar en tu tienda y por qué. Lo implementas tú o lo hacemos juntos.' },
-      { id: 'asesoramiento' as ServiceId, name: 'Desarrollo personalizado', priceKey: 'desarrollo' as const, desc: 'Funcionalidades y secciones a medida, presupuestadas según el alcance.' },
-      { id: 'mantenimiento' as ServiceId, name: 'Optimización y mantenimiento', priceKey: 'mantenimiento' as const, desc: 'Horas al mes para mejoras continuas, con prioridades acordadas.' },
-    ],
-    note: config.pricesNote,
-    fromLabel: 'Desde',
-    vatLabel: '+ IVA',
-    cta: 'Pedir presupuesto',
-    featuredLabel: 'El más solicitado para tiendas en marcha',
+  engagement: {
+    tag: 'CÓMO EMPEZAR',
+    headline: 'Dos formas de empezar a trabajar juntos.',
+    intro:
+      'No vendo horas sueltas ni paquetes cerrados. Puedes empezar con una auditoría de alcance definido o pedirme una propuesta a medida para tu proyecto.',
+    audit: {
+      label: 'Servicio de entrada',
+      name: 'Auditoría CRO profesional',
+      desc: 'Un diagnóstico completo de tu tienda para saber exactamente qué frena la compra y qué cambiar primero.',
+      fromLabel: 'Desde',
+      vatLabel: '+ IVA',
+      scope: [
+        { label: 'Incluye', items: ['Análisis del recorrido de compra en móvil y escritorio', 'Revisión de tu analítica', 'Informe con los cambios ordenados por prioridad', 'Sesión para explicártelo y resolver dudas'] },
+        { label: 'No incluye', items: ['La implementación de los cambios, que se presupuesta aparte si quieres que la haga yo'] },
+      ],
+      idealFor:
+        'Ideal si quieres saber con criterio qué cambiar antes de invertir en un proyecto mayor, o si tu equipo puede implementar los cambios.',
+      facts: [
+        { label: 'Plazo', value: '1–2 semanas' },
+        { label: 'Entregable', value: 'Informe priorizado' },
+      ],
+      cta: 'Quiero optimizar mi tienda',
+    },
+    custom: {
+      label: 'Proyectos a medida',
+      name: 'Propuesta personalizada',
+      desc: 'Para creación, rediseño, optimización continua o desarrollo a medida. Cada propuesta parte de la situación real de tu ecommerce.',
+      types: [
+        { name: 'Creación de tienda', model: 'Proyecto a medida' },
+        { name: 'Optimización CRO', model: 'Plan de optimización personalizado' },
+        { name: 'Rediseño y desarrollo', model: 'Soluciones adaptadas a tu ecommerce' },
+        { name: 'Optimización continua', model: 'Presupuesto personalizado' },
+      ],
+      factorsTitle: 'Cómo preparo tu propuesta',
+      factors: ['Punto de partida de tu tienda', 'Objetivos de negocio', 'Alcance y funcionalidades', 'Plazos'],
+      note: 'Alcance, plazos, entregables e inversión por escrito antes de empezar. Sin horas sueltas ni cambios ilimitados.',
+      cta: 'Solicitar propuesta personalizada',
+    },
   },
 
   lead: {
@@ -315,15 +327,16 @@ export const shopify = {
       { id: 'optimizacion' as ServiceId, label: 'Optimizar mi tienda (CRO)' },
       { id: 'rediseno' as ServiceId, label: 'Rediseño o desarrollo' },
       { id: 'auditoria' as ServiceId, label: 'Auditoría CRO' },
-      { id: 'mantenimiento' as ServiceId, label: 'Mantenimiento mensual' },
+      { id: 'mantenimiento' as ServiceId, label: 'Optimización continua' },
       { id: 'asesoramiento' as ServiceId, label: 'Aún no lo sé' },
     ],
-    budgets: ['Menos de 500 €', 'Entre 500 € y 1.000 €', 'Entre 1.000 € y 2.000 €', 'Entre 2.000 € y 5.000 €', 'Más de 5.000 €', 'Necesito asesoramiento'],
+    budgets: ['Menos de 1.000 €', 'Entre 1.000 € y 2.500 €', 'Entre 2.500 € y 5.000 €', 'Entre 5.000 € y 10.000 €', 'Más de 10.000 €', 'Necesito asesoramiento'],
     labels: {
       service: '¿Qué necesitas?',
       storeUrl: 'URL de tu tienda (si ya existe)',
       storeUrlPlaceholder: 'tutienda.com',
-      budget: 'Presupuesto aproximado',
+      budget: 'Inversión aproximada prevista',
+      budgetHint: 'Me ayuda a proponerte la solución que encaja con tu momento. No es un compromiso.',
       name: 'Nombre',
       namePlaceholder: 'Tu nombre',
       email: 'Email',
@@ -359,7 +372,12 @@ export const shopify = {
     items: [
       {
         question: '¿Cuánto cuesta crear una tienda Shopify?',
-        answer: `La creación de una tienda parte de ${formatPrice('creacion')} + IVA. El precio final depende del número de páginas a medida, del catálogo y de las funcionalidades. Te paso un presupuesto cerrado antes de empezar.`,
+        answer:
+          'Cada tienda es un proyecto a medida: la inversión depende del punto de partida, del catálogo, de las funcionalidades y de los plazos. Después de la valoración inicial te envío una propuesta personalizada con alcance, plazos e inversión por escrito, antes de que te comprometas a nada.',
+      },
+      {
+        question: '¿Por qué no publicas tus precios?',
+        answer: `Porque dos tiendas nunca necesitan lo mismo, y un precio cerrado sin conocer tu caso acaba siendo caro para unos o insuficiente para otros. La excepción es la auditoría CRO profesional, que tiene un alcance definido y parte de ${formatPrice('auditoria')} + IVA.`,
       },
       {
         question: '¿Cuánto tiempo tarda un proyecto?',
@@ -392,12 +410,13 @@ export const shopify = {
       },
       {
         question: '¿Ofreces mantenimiento después de entregar el proyecto?',
-        answer: `Sí. Tienes un plan de optimización y mantenimiento mensual desde ${formatPrice('mantenimiento')} + IVA, con prioridades acordadas cada mes. No es obligatorio: te explico cómo gestionar la tienda por tu cuenta.`,
+        answer:
+          'Sí. Puedes continuar con un plan de optimización continua, con presupuesto personalizado y prioridades acordadas cada mes. No es obligatorio: también te explico cómo gestionar la tienda por tu cuenta.',
       },
       {
         question: '¿Cómo funciona el proceso de contratación?',
         answer:
-          'Me envías la solicitud, te respondo con una valoración inicial y, si encaja, te paso una propuesta con alcance, plazos y precio cerrado. El pago se realiza por adelantado antes de empezar.',
+          'Me envías la solicitud, te respondo con una valoración inicial y, si encaja, te paso una propuesta personalizada con alcance, plazos, entregables e inversión. El pago se realiza por adelantado antes de empezar.',
       },
       {
         question: '¿Los costes de Shopify, aplicaciones y temas están incluidos?',

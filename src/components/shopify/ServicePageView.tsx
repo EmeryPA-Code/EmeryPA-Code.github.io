@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ServicePage } from '@/content/shopify-services';
 import { servicePages } from '@/content/shopify-services';
 import { shopify } from '@/content/shopify';
-import { config, formatPrice, absoluteUrl } from '@/content/shopify-config';
+import { config, absoluteUrl } from '@/content/shopify-config';
 import Header from './Header';
 import Footer from './Footer';
 import Reveal from './Reveal';
@@ -36,14 +36,6 @@ export default function ServicePageView({ page }: { page: ServicePage }) {
         description: page.metaDescription,
         areaServed: { '@type': 'Country', name: config.brand.country },
         provider: { '@id': absoluteUrl('/shopify/#negocio') },
-        ...(config.prices[page.priceKey].from !== null
-          ? {
-              offers: {
-                '@type': 'Offer',
-                priceSpecification: { '@type': 'PriceSpecification', minPrice: config.prices[page.priceKey].from, priceCurrency: 'EUR', valueAddedTaxIncluded: false },
-              },
-            }
-          : {}),
       },
       {
         '@type': 'BreadcrumbList',
@@ -89,17 +81,21 @@ export default function ServicePageView({ page }: { page: ServicePage }) {
                   >
                     {page.cta} <span aria-hidden="true">→</span>
                   </a>
-                  <a href="/shopify/#precios" className="inline-flex items-center justify-center px-7 py-4 rounded-full border border-[#2A2A2E] hover:border-[#6E6E73] transition-colors">
-                    Ver todos los precios
+                  <a href="/shopify/#proyectos" className="inline-flex items-center justify-center px-7 py-4 rounded-full border border-[#2A2A2E] hover:border-[#6E6E73] transition-colors">
+                    Ver proyectos
                   </a>
                 </div>
               </div>
               <aside className="lg:col-span-4 lg:pt-14">
                 <div className="rounded-2xl border border-[#2A2A2E] bg-[#141416] p-6">
-                  <p className="text-sm text-[#9A9A9E]">Desde</p>
-                  <p className="font-display text-4xl font-bold mb-1">{formatPrice(page.priceKey)}</p>
-                  <p className="text-sm text-[#9A9A9E] mb-5">+ IVA · precio cerrado antes de empezar</p>
-                  <p className="text-sm text-[#9A9A9E]">Respuesta en {config.contact.responseTime}.</p>
+                  <p className="text-xs uppercase tracking-[0.14em] text-[#A6FF4D] mb-2">Modelo de trabajo</p>
+                  <p className="font-display text-2xl font-bold mb-4">{page.model}</p>
+                  <ul className="space-y-2 text-sm text-[#A1A1A6] mb-5">
+                    <li className="flex items-start gap-2"><Check />Valoración inicial gratuita</li>
+                    <li className="flex items-start gap-2"><Check />Propuesta con alcance, plazos e inversión por escrito</li>
+                    <li className="flex items-start gap-2"><Check />Trato directo conmigo</li>
+                  </ul>
+                  <p className="text-sm text-[#8E8E93]">Respuesta en {config.contact.responseTime}.</p>
                 </div>
               </aside>
             </div>

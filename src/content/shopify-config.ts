@@ -30,17 +30,11 @@ export const config = {
     responseTime: '2–3 días laborables',
   },
 
-  // Precios orientativos de partida, sin IVA. `from: null` = presupuesto a medida.
+  // Único precio público: la auditoría CRO, servicio de entrada con alcance definido.
+  // El resto de servicios se presupuesta a medida tras la valoración inicial.
   prices: {
-    auditoria: { from: 249, suffix: '' },
-    optimizacion: { from: 690, suffix: '' },
-    rediseno: { from: 1490, suffix: '' },
-    creacion: { from: 1990, suffix: '' },
-    desarrollo: { from: null as number | null, suffix: '' },
-    mantenimiento: { from: 349, suffix: '/mes' },
+    auditoria: { from: 249 as number | null, suffix: '' },
   },
-  pricesNote:
-    'Precios orientativos de partida, sin IVA. El precio final depende del alcance y te lo paso cerrado, por escrito, antes de empezar.',
 
   analytics: {
     // ID de medición de Google Analytics 4 (formato G-XXXXXXXXXX).
