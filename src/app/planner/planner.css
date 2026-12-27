@@ -1,0 +1,312 @@
+/* Landing del planner 2027. Reutiliza la escena de la portada del PDF.
+   --u  = píxeles por unidad de la portada
+   --px = posición horizontal de la cima dentro de la página */
+.planner {
+  --navy: #1e2250;
+  --cream: #fff8f3;
+  --coral: #ee6f5e;
+  --ground: #a8808c;
+  --u: max(0.149svh, 0.062vw);
+  --px: 71vw;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  padding: clamp(32px, 8.5svh, 92px) clamp(24px, 6.5vw, 128px) 28px;
+  color: var(--cream);
+  font-family: var(--planner-text), sans-serif;
+  background: linear-gradient(
+      to top,
+      var(--ground) calc(90 * var(--u)),
+      #f1998d calc(150 * var(--u)),
+      #d77c8d calc(300 * var(--u)),
+      #ae648f calc(470 * var(--u)),
+      #85558f calc(680 * var(--u)),
+      #5f4b8e calc(860 * var(--u))
+    )
+    var(--ground);
+}
+
+.planner-intro,
+.planner-card,
+.planner-credit {
+  position: relative;
+  z-index: 1;
+}
+
+.planner-intro h1 {
+  max-width: 11em;
+  text-wrap: balance;
+  font-family: var(--planner-display), serif;
+  font-weight: 600;
+  font-size: clamp(36px, min(4.7vw, 8.4svh), 76px);
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+}
+.planner-intro p {
+  max-width: 25em;
+  text-wrap: pretty;
+  margin-top: 0.9em;
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Escena */
+.planner-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.planner-scene-inner {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--px) - 1205 * var(--u));
+  width: calc(2000 * var(--u));
+  aspect-ratio: 2000 / 602;
+}
+.planner-scene img,
+.planner-scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+.planner-scene circle {
+  fill: #fff;
+  transition: fill 0.3s;
+}
+.planner-scene circle.is-walked {
+  fill: var(--coral);
+}
+
+/* Formulario */
+.planner-card {
+  width: min(100%, 430px);
+  scroll-margin-bottom: 20px;
+  margin-top: clamp(20px, 4svh, 36px);
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--cream);
+  color: var(--navy);
+}
+.planner-fields {
+  display: grid;
+  gap: 14px;
+}
+.planner-fields label {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.planner-fields input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid #8a80b4;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--navy);
+  font: 500 16px/1 var(--planner-text), sans-serif;
+}
+.planner-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  font-size: 15px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.planner-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--navy);
+}
+.planner-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 10px;
+  background: var(--coral);
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 800;
+  transition: background-color 0.15s;
+}
+.planner-button:hover {
+  background: #f58474;
+}
+.planner-button:disabled {
+  opacity: 0.7;
+}
+.planner-small {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.planner-small a,
+.planner-error a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.planner-error {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fde3de;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.planner-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* PDF desbloqueado: la portada asoma por encima de la tarjeta */
+.planner-unlocked {
+  display: grid;
+  grid-template-columns: clamp(84px, 27vw, 132px) minmax(0, 1fr);
+  column-gap: clamp(14px, 5vw, 20px);
+  align-items: end;
+}
+.planner-unlocked img {
+  width: 100%;
+  height: auto;
+  margin-top: -36px;
+  border-radius: 6px;
+  box-shadow: 0 14px 28px rgb(30 34 80 / 0.34);
+  transform: rotate(-4deg);
+  animation: planner-unlock 0.7s cubic-bezier(0.2, 1.2, 0.35, 1) both;
+}
+.planner-unlocked h2 {
+  font-family: var(--planner-display), serif;
+  font-weight: 600;
+  font-size: clamp(19px, 6vw, 27px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.planner-unlocked h2 + p {
+  margin-top: 6px;
+  font-size: 15px;
+}
+.planner-unlocked .planner-button {
+  grid-column: 1 / -1;
+  margin-top: 22px;
+}
+.planner-unlocked .planner-small {
+  grid-column: 1 / -1;
+}
+@keyframes planner-unlock {
+  from {
+    opacity: 0;
+    transform: translateY(70px) rotate(5deg) scale(0.86);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planner-unlocked img {
+    animation: none;
+  }
+}
+.planner :is(a, button, input):focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.planner-credit {
+  align-self: end;
+  max-width: 38em;
+  padding-top: 28px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+@media (min-width: 900px) {
+  /* Tapa la hierba del dibujo detrás del texto */
+  .planner-credit {
+    margin-top: 28px;
+    padding-top: 0;
+    background: var(--ground);
+    box-shadow: 0 0 0 8px var(--ground);
+    border-radius: 2px;
+  }
+}
+
+/* Móvil y tableta en vertical: título, montaña y formulario sobre el prado */
+@media (max-width: 899px) {
+  .planner {
+    --u: clamp(0.46px, 0.138vw, 0.9px);
+    --px: 50vw;
+    grid-template-rows: none;
+    justify-items: center;
+    padding: 28px 20px 24px;
+    background: var(--ground);
+  }
+  .planner-intro {
+    width: min(100%, 560px);
+  }
+  .planner-intro h1 {
+    font-size: clamp(27px, 8.5vw, 56px);
+  }
+  .planner-intro p {
+    margin-top: 0.6em;
+  }
+  .planner-scene {
+    position: relative;
+    inset: auto;
+    width: 100vw;
+    height: calc(556 * var(--u));
+    margin-top: calc(12px + 34 * var(--u));
+  }
+  /* Cielo anclado al horizonte del dibujo, sea cual sea la altura del título */
+  .planner-scene::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 calc(120 * var(--u));
+    height: max(1000px, 100vh);
+    background: linear-gradient(to top, #f1998d, #d77c8d calc(170 * var(--u)), #ae648f calc(340 * var(--u)), #85558f calc(560 * var(--u)), #5f4b8e calc(760 * var(--u)));
+  }
+  .planner-scene::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 100vh;
+    background: var(--ground);
+  }
+  .planner-card {
+    width: min(100%, 480px);
+    margin-top: calc(-52 * var(--u));
+    padding: 16px 18px;
+  }
+  .planner-fields {
+    gap: 10px;
+  }
+  .planner-fields label {
+    gap: 4px;
+  }
+  .planner-check {
+    padding: 12px 0;
+  }
+  .planner-credit {
+    width: min(100%, 480px);
+    padding-top: 20px;
+  }
+}

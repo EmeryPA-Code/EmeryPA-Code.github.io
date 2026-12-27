@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl('/shopify/prompts/'), lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
     { url: absoluteUrl('/ia/'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: absoluteUrl('/ia/kit/'), lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
+    { url: absoluteUrl('/planner/'), lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
     { url: absoluteUrl('/privacidad/'), lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
   ];
 }

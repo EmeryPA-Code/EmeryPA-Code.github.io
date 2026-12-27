@@ -25,10 +25,22 @@ export default function PrivacidadPage() {
         <div className="space-y-6 text-base text-ink-soft leading-relaxed">
           <p>
             Esta web es un espacio personal de {site.meta.fullName}. No utiliza cookies de
-            seguimiento ni analítica de terceros, y no recopila datos personales de quienes la
-            visitan más allá de lo estrictamente necesario para que el navegador la muestre
-            correctamente.
+            seguimiento ni analítica de terceros. Los únicos datos personales que recojo son los que
+            tú me dejas en los formularios.
           </p>
+          <div id="formularios" className="space-y-4 scroll-mt-8">
+            <h2 className="font-medium text-xl text-ink">Formularios y descargas</h2>
+            <p>
+              Cuando rellenas un formulario guardo lo que escribes (por ejemplo, tu nombre y tu
+              email), la página desde la que lo envías y cómo llegaste a ella. Lo uso para darte el
+              recurso que has pedido o responderte. Solo te escribo sobre otros proyectos si marcas
+              la casilla para recibirlos, y puedes dejar de recibirlos cuando quieras.
+            </p>
+            <p>
+              Los envíos los gestiona y los guarda Formspree, un proveedor externo. Puedes pedirme en
+              cualquier momento que te diga qué datos tuyos tengo, que los corrija o que los borre.
+            </p>
+          </div>
           <p>
             Si me escribes por email o a través de cualquiera de mis redes sociales, los datos
             que me facilites (como tu nombre, tu email o el contenido del mensaje) se usan
