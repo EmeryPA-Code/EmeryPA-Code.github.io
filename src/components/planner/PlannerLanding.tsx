@@ -1,17 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { planner } from '@/content/planner';
-import { site } from '@/content/site';
-import { captureFirstTouch, getFirstTouch, track } from '@/lib/analytics';
+import { captureFirstTouch, track } from '@/lib/analytics';
 import { FlagArt, HikerArt, trail } from './art';
 
-type Status = 'idle' | 'submitting' | 'error' | 'unlocked';
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const LAST = trail.length - 1;
-// Punto del sendero para cada paso: inicio, un campo, los dos campos, cima.
-const STOPS = [0, 17, 36, LAST];
+// Punto del sendero para cada paso: inicio, media montaña (al entrar) y cima (al descargar).
+const STOPS = [0, 36, LAST];
 const DOTS_PER_SECOND = 15;
 
 function Scene({ step }: { step: number }) {
@@ -93,67 +89,13 @@ function Scene({ step }: { step: number }) {
 }
 
 export default function PlannerLanding() {
-  const { form: f, unlocked, youtube } = planner;
-  const [status, setStatus] = useState<Status>('idle');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const cardRef = useRef<HTMLElement>(null);
-  const doneRef = useRef<HTMLHeadingElement>(null);
-  const started = useRef(false);
+  const { card, youtube } = planner;
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
     captureFirstTouch();
-    try {
-      if (window.localStorage.getItem(planner.unlockStorageKey) === 'true') setStatus('unlocked');
-    } catch {
-      // sin localStorage, se pide otra vez el formulario
-    }
+    setStep(1);
   }, []);
-
-  const filled = (name.trim() ? 1 : 0) + (EMAIL_RE.test(email.trim()) ? 1 : 0);
-  const step = status === 'unlocked' ? 3 : filled;
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (status === 'submitting') return;
-
-    const data = new FormData(event.currentTarget);
-    data.set('name', name.trim());
-    data.set('email', email.trim());
-    data.set('quiere_novedades', data.has('news') ? 'sí' : 'no');
-    data.delete('news');
-    data.set('origen', planner.origin);
-    data.set('_subject', `Planner 2027: ${name.trim()} ha desbloqueado el PDF`);
-    Object.entries(getFirstTouch()).forEach(([key, value]) => data.set(key, value));
-
-    setStatus('submitting');
-    try {
-      const response = await fetch(`https://formspree.io/f/${site.contactForm.formspreeId}`, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
-      });
-      if (!response.ok) throw new Error(String(response.status));
-    } catch {
-      setStatus('error');
-      track('form_submit_error', { form: 'planner_2027' });
-      return;
-    }
-
-    try {
-      window.localStorage.setItem(planner.unlockStorageKey, 'true');
-    } catch {
-      // si no se puede recordar, queda desbloqueado durante esta visita
-    }
-    setStatus('unlocked');
-    track('form_submit_success', { form: 'planner_2027' });
-    requestAnimationFrame(() => {
-      cardRef.current?.scrollIntoView({ block: 'end' });
-      doneRef.current?.focus({ preventScroll: true });
-    });
-  }
-
-  const trackDownload = () => track('resource_click', { label: 'planner_2027_pdf' });
 
   return (
     <main id="contenido" className="planner">
@@ -164,68 +106,30 @@ export default function PlannerLanding() {
 
       <Scene step={step} />
 
-      <section ref={cardRef} className="planner-card" aria-label={f.submit}>
-        {status === 'unlocked' ? (
-          <div className="planner-unlocked" role="status">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={planner.cover} alt="" width={420} height={593} />
-            <div>
-              <h2 ref={doneRef} tabIndex={-1}>
-                {unlocked.title(name.trim())}
-              </h2>
-              <p>{unlocked.file}</p>
-            </div>
-            <a className="planner-button" href={planner.pdf} download onClick={trackDownload}>
-              {unlocked.download}
-            </a>
-            <p className="planner-small">
-              <a href={youtube.url} target="_blank" rel="noopener noreferrer" onClick={() => track('resource_click', { label: 'youtube' })}>
-                {youtube.label}
-              </a>
-            </p>
-          </div>
-        ) : (
-          <form
-            onSubmit={handleSubmit}
-            onFocus={() => {
-              if (started.current) return;
-              started.current = true;
-              track('form_start', { form: 'planner_2027' });
-            }}
-          >
-            <div className="planner-fields">
-              <label>
-                {f.name}
-                <input name="name" type="text" required maxLength={60} autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} />
-              </label>
-              <label>
-                {f.email}
-                <input name="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-              </label>
-            </div>
-            {/* Trampa para bots: si llega rellena, Formspree descarta el envío */}
-            <input name="_gotcha" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="planner-trap" />
-            <label className="planner-check">
-              <input name="news" type="checkbox" />
-              {f.news}
-            </label>
-            <button className="planner-button" type="submit" disabled={status === 'submitting'}>
-              {status === 'submitting' ? f.submitting : f.submit}
-            </button>
-            {status === 'error' ? (
-              <p className="planner-error" role="alert">
-                {f.error}{' '}
-                <a href={planner.pdf} download onClick={trackDownload}>
-                  {f.errorLink}
-                </a>
-                .
-              </p>
-            ) : null}
-            <p className="planner-small">
-              {f.note} <a href="/privacidad/#formularios">{f.privacy}</a>
-            </p>
-          </form>
-        )}
+      <section className="planner-card" aria-labelledby="planner-pdf">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={planner.cover} alt="" width={420} height={593} />
+        <div>
+          <h2 id="planner-pdf">{card.title}</h2>
+          <p>{card.file}</p>
+        </div>
+        <a
+          className="planner-button"
+          href={planner.pdf}
+          download
+          onClick={() => {
+            setStep(2);
+            track('resource_click', { label: 'planner_2027_pdf' });
+          }}
+        >
+          {card.download}
+        </a>
+        <p className="planner-small">{card.note}</p>
+        <p className="planner-small">
+          <a href={youtube.url} target="_blank" rel="noopener noreferrer" onClick={() => track('resource_click', { label: 'youtube' })}>
+            {youtube.label}
+          </a>
+        </p>
       </section>
 
       <footer className="planner-credit">{planner.credit}</footer>
